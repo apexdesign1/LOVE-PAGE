@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سؤال صريح</title>
+    <style>
+        /* إعدادات الخلفية والتصميم العام */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6;
+            /* خلفية تعبيرية بالورود والقلوب كألوان مريحة */
+            background-image: radial-gradient(#ffb3b3 20%, transparent 20%),
+                              radial-gradient(#ffb3b3 20%, transparent 20%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        /* صورة القطة الأنمي */
+        .anime-gif {
+            width: 150px;
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 24px;
+            margin-bottom: 30px;
+        }
+
+        /* أزرار التحكم */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-weight: bold;
+        }
+
+        #yes-btn {
+            background-color: #4cc9f0;
+            color: white;
+        }
+
+        #no-btn {
+            background-color: #f72585;
+            color: white;
+        }
+
+        /* التوقيع أسفل الصفحة */
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img class="anime-gif" id="image-box" src="https://media.tenor.com/7b7XovS8m0AAAAAi/mochi-peach.gif" alt="Anime Cat">
+        
+        <h1 id="question">Do you love me?</h1>
+
+        <div class="buttons-container">
+            <button id="yes-btn" onclick="selectYes()">Yes</button>
+            <button id="no-btn" onclick="shrinkNo()">No</button>
+        </div>
+
+        <div class="footer">
+            من تصميم عوض محمد
+        </div>
+    </div>
+
+    <script>
+        // المتغيرات للتحكم بالأحجام
+        let yesFontSize = 18;
+        let yesPaddingX = 25;
+        let yesPaddingY = 12;
+        
+        let noFontSize = 18;
+        let noScale = 1;
+
+        // دالة يتم استدعاؤها عند الضغط على زر No
+        function shrinkNo() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+
+            // تكبير زر Yes بنسبة 20% في كل مرة
+            yesFontSize += 5;
+            yesPaddingX += 8;
+            yesPaddingY += 4;
+            yesBtn.style.fontSize = yesFontSize + 'px';
+            yesBtn.style.padding = `${yesPaddingY}px ${yesPaddingX}px`;
+
+            // تصغير زر No تدريجياً وإخفاؤه إذا أصبح صغيراً جداً
+            noScale -= 0.15;
+            if (noScale <= 0.2) {
+                noBtn.style.display = 'none'; // يختفي تماماً
+            } else {
+                noBtn.style.transform = `scale(${noScale})`;
+            }
+        }
+
+        // دالة يتم استدعاؤها عند الضغط على زر Yes
+        function selectYes() {
+            document.getElementById('question').innerText = 'Me too 🩷';
+            document.getElementById('image-box').src = 'https://media.tenor.com/L79pBbyf97gAAAAi/cute-cat.gif'; // تغيير الصورة لصورة قطة سعيدة
+            document.getElementById('no-btn').style.display = 'none'; // إخفاء زر No تماماً
+            document.getElementById('yes-btn').style.display = 'none'; // إخفاء زر Yes بعد التأكيد
+        }
+    </script>
+
+</body>
+</html>
+
